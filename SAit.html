@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для Нади: куда пойдём</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Куда пойдём">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#7c3aed">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--card:#fff;--tx:#2b1448;--mu:#6d5a88;--ac:#9333ea;--ac2:#f3e8ff;--pk:#ec4899;--bd:rgba(147,51,234,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#2a1248;--tx:#f6ecff;--mu:#c8b3e3;--ac:#e0b8ff;--ac2:#3d1d66;--bd:rgba(224,184,255,.25)}}
+:root[data-theme="dark"]{--card:#2a1248;--tx:#f6ecff;--mu:#c8b3e3;--ac:#e0b8ff;--ac2:#3d1d66;--bd:rgba(224,184,255,.25)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;color:var(--tx);background:#8b2fc9;background:linear-gradient(160deg,#7c3aed,#c026d3 55%,#f472b6);background-attachment:fixed;font:16px/1.45 -apple-system,"Trebuchet MS",Roboto,"Segoe UI",sans-serif;overflow-x:hidden}
+.bg{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg i{position:absolute;bottom:-40px;font-style:normal;opacity:0;-webkit-animation:fl linear infinite;animation:fl linear infinite}
+@-webkit-keyframes fl{0%{-webkit-transform:translateY(0);opacity:0}15%{opacity:.6}100%{-webkit-transform:translateY(-110vh);opacity:0}}
+@keyframes fl{0%{transform:translateY(0);opacity:0}15%{opacity:.6}100%{transform:translateY(-110vh);opacity:0}}
+.sp{position:fixed;pointer-events:none;z-index:99;font-size:20px;-webkit-animation:sp .9s ease-out forwards;animation:sp .9s ease-out forwards}
+@-webkit-keyframes sp{0%{-webkit-transform:translate(-50%,-50%) scale(.5);opacity:1}100%{-webkit-transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.3);opacity:0}}
+@keyframes sp{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.3);opacity:0}}
+.w{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:20px 14px 100px}
+.hero{text-align:center;padding:14px 0 6px}
+h1{color:#fff;font-size:30px;line-height:1.15;margin:0;text-shadow:0 3px 14px rgba(50,0,100,.45)}
+.sub{color:#fdf4ff;margin:8px 0 12px;font-size:15px}
+.prog{height:8px;border-radius:8px;background:rgba(255,255,255,.3);overflow:hidden;margin:0 auto 16px;max-width:300px}
+.prog b{display:block;height:100%;width:0;background:#fff;border-radius:8px;-webkit-transition:width .6s;transition:width .6s}
+.chips{white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 0 12px}
+button{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:9px 16px;margin:0 8px 0 0;touch-action:manipulation}
+button:active{-webkit-transform:scale(.94);transform:scale(.94)}
+button.on{background:linear-gradient(135deg,#a855f7,#ec4899);border-color:transparent;color:#fff}
+.card{background:var(--card);border-radius:22px;margin-bottom:18px;overflow:hidden;box-shadow:0 8px 24px rgba(40,0,80,.25);opacity:0;-webkit-transform:translateY(24px);transform:translateY(24px);-webkit-transition:opacity .6s,-webkit-transform .6s;transition:opacity .6s,transform .6s}
+.card.vis{opacity:1;-webkit-transform:none;transform:none}
+.card.pick{box-shadow:0 0 0 2px #ec4899,0 10px 30px rgba(236,72,153,.45)}
+.cv{position:relative;height:130px;overflow:hidden;text-align:center}
+.em{display:block;font-size:64px;line-height:130px;-webkit-animation:fy 4s ease-in-out infinite;animation:fy 4s ease-in-out infinite}
+.em2{position:absolute;font-size:24px;opacity:.85;-webkit-animation:fy 3s ease-in-out infinite;animation:fy 3s ease-in-out infinite}
+@-webkit-keyframes fy{50%{-webkit-transform:translateY(-8px)}}
+@keyframes fy{50%{transform:translateY(-8px)}}
+.tg{position:absolute;left:12px;top:12px;z-index:2;font-size:12px;font-weight:700;background:rgba(255,255,255,.9);color:#7e22ce;border-radius:999px;padding:3px 11px}
+.heart{position:absolute;right:10px;top:8px;z-index:2;width:46px;height:46px;padding:0;margin:0;font-size:26px;line-height:44px;border-radius:50%;color:#ec4899;background:rgba(255,255,255,.92);border:0}
+.heart.pop{-webkit-animation:pop .5s;animation:pop .5s}
+@-webkit-keyframes pop{30%{-webkit-transform:scale(1.5)}100%{-webkit-transform:scale(1)}}
+@keyframes pop{30%{transform:scale(1.5)}100%{transform:scale(1)}}
+.bd{padding:14px 16px 16px}
+.nm{font-size:20px;font-weight:700;margin:0 0 2px}
+.m{color:var(--mu);font-size:14px;margin:6px 0 0}
+.m b{color:var(--tx)}
+.row{margin-top:12px}
+a.lk{display:inline-block;color:var(--ac);text-decoration:none;font-weight:700;font-size:14px;background:var(--ac2);border-radius:999px;padding:9px 15px;margin:0 8px 6px 0}
+.days{margin-top:10px}
+.days button{padding:7px 11px;font-size:13px;margin:0 6px 6px 0}
+textarea{width:100%;margin-top:6px;font:inherit;font-size:16px;background:var(--ac2);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:9px 11px}
+.dh{color:#fff;font-size:19px;font-weight:700;margin:20px 0 10px}
+.dh i{font-style:normal;background:#fff;color:#9333ea;border-radius:12px;padding:2px 12px;font-size:16px}
+.mini{background:var(--card);border-radius:16px;padding:11px 14px;margin-bottom:10px;overflow:hidden}
+.mini big{float:left;font-size:32px;margin-right:12px;line-height:1.1}
+.mini p{margin:0}.mini small{display:block;color:var(--mu)}
+.empty{color:#fff;text-align:center;padding:40px 0;font-size:18px}
+.note{font-size:13px;color:#fdf4ff;margin-top:18px;text-align:center}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;text-align:center;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(60,10,110,.55)}
+.nav button{margin:0 3px;padding:9px 13px;font-size:15px}
+#wel{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;text-align:center;padding:0 24px;color:#fff;background:#8b2fc9;background:linear-gradient(160deg,#7c3aed,#c026d3 55%,#f472b6);display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center;-webkit-transition:opacity .6s;transition:opacity .6s}
+#wel.out{opacity:0;pointer-events:none}
+#wel h2{font-size:38px;line-height:1.1;margin:0 0 14px;text-shadow:0 3px 16px rgba(50,0,100,.5)}
+#wel p{max-width:300px;margin:0;font-size:18px}
+.go{margin-top:28px!important;background:#fff!important;color:#7e22ce!important;font-weight:700;border:0!important;padding:15px 44px!important;font-size:19px;margin-right:0;min-height:50px}
+</style>
+<script>
+function enter(){var w=document.getElementById("wel");if(w){w.className="out";setTimeout(function(){w.style.display="none"},700)}}
+</script>
+</head><body>
+<div class="bg" id="bg"></div>
+<div id="wel"><h2>Привет, Надюша</h2><p>я выбрал для нас места, выбирай, куда пойдём</p><button type="button" class="go" id="go" onclick="enter()" ontouchend="enter()">Далее</button></div>
+<div class="w">
+<div class="hero"><h1>Куда пойдём, бусь?</h1><p class="sub">Спокойная, не острая, мягкая еда. Жми ♡, чтобы выбрать.</p><div class="prog"><b id="pb"></b></div></div>
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<p class="note">Часы работы в праздники могут отличаться, перед походом проверим в картах. Бронь на каникулы лучше делать заранее.</p>
+</div>
+<div class="nav" id="nav"></div>
+<script>
+var P=[
+{id:1,n:"Il Milanese",c:"Ужин",a:"Литейный пр., 7",h:"пн–пт 12–23, сб–вс 13–23",t:"Итальянская классика, тихо, живая музыка",f:"ризотто, паста, тирамису",e:"🍝",e2:"🍷",g:["#be123c","#f472b6"],u:"https://maps.google.com/maps?cid=17580419040734605583"},
+{id:2,n:"LaCelletta Caffe",c:"Ужин",a:"наб. Фонтанки, 30",h:"12–23",t:"Итальянская кухня у воды, уютно",f:"паста, суп, джелато",e:"🍕",e2:"🍨",g:["#c2410c","#fbbf24"],u:"https://maps.google.com/maps?cid=10414031547748983605"},
+{id:3,n:"Amarcord",c:"Ужин",a:"ул. Жуковского, 49",h:"12–23 (пт–сб до 24)",t:"Небольшое итальянское кафе, недорого",f:"равиоли, паста, джелато",e:"🥟",e2:"🌿",g:["#15803d","#86efac"],u:"https://maps.google.com/maps?cid=4449007888456246410"},
+{id:4,n:"Sky & Garden",c:"Ужин",a:"Инженерная ул., 9А, 7 этаж",h:"12–23",t:"Ресторан на крыше с видом на город, самый «вау»",f:"европейская кухня, супы, рыба",e:"🌃",e2:"🥂",g:["#1e1b4b","#6366f1"],u:"https://maps.google.com/maps?cid=11717233420839196520"},
+{id:5,n:"Garden Street",c:"Ужин",a:"Инженерная ул., 9А",h:"7–23",t:"Тихий ресторан во дворике, запасной вариант",f:"русско-европейская кухня",e:"🌳",e2:"🕯️",g:["#047857","#5eead4"],u:"https://maps.google.com/maps?cid=5778755323692684589"},
+{id:6,n:"Фюнамбюль",c:"Ужин",a:"Малая Конюшенная ул., 5",h:"11–23",t:"Романтично, живая музыка каждый день",f:"луковый суп",e:"🎻",e2:"🥣",g:["#7c2d12","#fb923c"],u:"https://maps.google.com/maps?cid=8583924294982256684"},
+{id:7,n:"Singer",c:"Кофе и десерты",a:"Невский пр., 28",h:"9–23",t:"Окна на Невский и Казанский собор",f:"блины, горячий шоколад, десерты",e:"🥞",e2:"☕",g:["#0e7490","#67e8f9"],u:"https://maps.google.com/maps?cid=13529754606535657029"},
+{id:8,n:"Bize",c:"Кофе и десерты",a:"Моховая ул., 46",h:"9–22 (сб–вс с 10)",t:"Кондитерская с нежными десертами",f:"пирожные, кофе",e:"🍰",e2:"🍓",g:["#db2777","#fbcfe8"],u:"https://maps.google.com/maps?cid=16566617999003003341"},
+{id:9,n:"Chocolate Bar Secret Garden",c:"Кофе и десерты",a:"Каменноостровский пр., 42А",h:"11–23",t:"Стеклянная крыша, Петроградка",f:"десерты, горячий шоколад",e:"🍫",e2:"✨",g:["#78350f","#d97706"],u:"https://maps.google.com/maps?cid=13991901883813997638"},
+{id:10,n:"Nino.Cuisine",c:"Осторожно: грузинская",a:"наб. канала Грибоедова, 18–20",h:"вт–пт 13–23, сб–вс 13–24, пн выходной",t:"Более лёгкая грузинская кухня, спросим про неострое",f:"харчо, лобио, долма, рыба",e:"🍷",e2:"🍇",g:["#581c87","#c084fc"],u:"https://maps.google.com/maps?cid=8844709597202936182"}
+];
+var cats=["Все"];P.forEach(function(p){if(cats.indexOf(p.c)<0)cats.push(p.c)});
+var S={tab:"all",cat:"Все",sel:{}},E=["✨","💜","⭐","💕"];
+try{S.sel=JSON.parse(localStorage.getItem("spb_sel")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("spb_sel",JSON.stringify(S.sel))}catch(e){}}
+function cnt(){return Object.keys(S.sel).length}
+function spark(x,y,n,pool){for(var i=0;i<n;i++){var e=document.createElement("span");e.className="sp";e.textContent=pool[Math.floor(Math.random()*pool.length)];e.style.left=x+"px";e.style.top=y+"px";var a=Math.random()*6.28,d=30+Math.random()*70;e.style.setProperty("--dx",Math.cos(a)*d+"px");e.style.setProperty("--dy",Math.sin(a)*d-20+"px");document.body.appendChild(e);setTimeout((function(el){return function(){if(el.parentNode)el.parentNode.removeChild(el)}})(e),1000)}}
+var lt=0;
+document.addEventListener("touchstart",function(e){var t=e.touches[0];if(t)spark(t.clientX,t.clientY,3,E)},{passive:true});
+document.addEventListener("mousedown",function(e){spark(e.clientX,e.clientY,3,E)});
+function bgInit(){var h="",s=["✨","💜","⭐","🤍","💕"];for(var i=0;i<8;i++){h+='<i style="left:'+(Math.random()*95)+'%;font-size:'+(16+Math.random()*18)+'px;animation-duration:'+(12+Math.random()*12)+'s;-webkit-animation-duration:'+(12+Math.random()*12)+'s;animation-delay:-'+(Math.random()*20)+'s;-webkit-animation-delay:-'+(Math.random()*20)+'s">'+s[i%5]+'</i>'}document.getElementById("bg").innerHTML=h}
+var io=null;try{io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.className+=" vis";io.unobserve(x.target)}})},{threshold:.1})}catch(e){}
+function reveal(){var c=document.querySelectorAll(".card");for(var i=0;i<c.length;i++){if(io)io.observe(c[i]);else c[i].className+=" vis"}setTimeout(function(){var c=document.querySelectorAll(".card");for(var i=0;i<c.length;i++){if(c[i].className.indexOf("vis")<0)c[i].className+=" vis"}},1200)}
+function card(p){var s=S.sel[p.id],d="";
+ if(s){d='<div class="days">';for(var i=1;i<=9;i++)d+='<button class="'+(s.d==i?"on":"")+'" onclick="sd('+p.id+','+i+')">'+i+' янв</button>';d+='</div><textarea rows="2" placeholder="Заметка: время, бронь, что заказать" oninput="sn('+p.id+',this.value)">'+(s.n||"")+'</textarea>'}
+ return '<div class="card'+(s?" pick":"")+'"><div class="cv" style="background:linear-gradient(135deg,'+p.g[0]+','+p.g[1]+')"><span class="tg">'+p.c+'</span><button class="heart" onclick="tg('+p.id+',event)" aria-label="выбрать">'+(s?"♥":"♡")+'</button><span class="em2" style="left:16%;bottom:14px">'+p.e2+'</span><span class="em2" style="right:18%;bottom:28px">'+p.e2+'</span><span class="em">'+p.e+'</span></div><div class="bd"><p class="nm">'+p.n+'</p><p class="m">'+p.t+'</p><p class="m"><b>Что брать:</b> '+p.f+'</p><p class="m"><b>Адрес:</b> '+p.a+'<br><b>Часы:</b> '+p.h+'</p><div class="row"><a class="lk" target="_blank" rel="noopener" href="'+p.u+'">📍 На карте</a><a class="lk" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(p.n+" Санкт-Петербург")+'">📷 Фото</a></div>'+d+'</div></div>'}
+function mini(p){var s=S.sel[p.id];return '<div class="mini"><big>'+p.e+'</big><p><b>'+p.n+'</b><small>'+p.a+(s.n?" · "+s.n:"")+'</small></p></div>'}
+function plan(){var h="";
+ for(var d=1;d<=9;d++){var L=P.filter(function(p){return S.sel[p.id]&&S.sel[p.id].d==d});if(L.length)h+='<div class="dh"><i>'+d+' января</i></div>'+L.map(mini).join("")}
+ var U=P.filter(function(p){return S.sel[p.id]&&!S.sel[p.id].d});
+ if(U.length)h+='<div class="dh"><i>без даты</i></div>'+U.map(card).join("");
+ return h||'<div class="empty">Пока ничего не выбрано.<br>Жми ♡ на карточках 💜</div>'}
+function txt(){var o=[];for(var d=1;d<=9;d++)P.forEach(function(p){var s=S.sel[p.id];if(s&&s.d==d)o.push(d+" января — "+p.n+" ("+p.a+")"+(s.n?"\n   "+s.n:""))});P.forEach(function(p){var s=S.sel[p.id];if(s&&!s.d)o.push("дата не выбрана — "+p.n+" ("+p.a+")")});return o.join("\n")}
+function render(keep){
+ document.getElementById("nav").innerHTML='<button class="'+(S.tab=="all"?"on":"")+'" onclick="go(\'all\')">Все места</button><button class="'+(S.tab=="my"?"on":"")+'" onclick="go(\'my\')">💜 Выбор ('+cnt()+')</button><button class="'+(S.tab=="plan"?"on":"")+'" onclick="go(\'plan\')">План</button>';
+ document.getElementById("chips").innerHTML=S.tab=="all"?cats.map(function(c,i){return '<button class="'+(S.cat==c?"on":"")+'" onclick="setCat('+i+')">'+c+'</button>'}).join(""):"";
+ document.getElementById("pb").style.width=(cnt()/P.length*100)+"%";
+ var h="";
+ if(S.tab=="all")h=P.filter(function(p){return S.cat=="Все"||p.c==S.cat}).map(card).join("");
+ else if(S.tab=="my")h=cnt()?P.filter(function(p){return S.sel[p.id]}).map(card).join(""):plan();
+ else{h=plan();if(cnt())h+='<div style="text-align:center;margin-top:14px"><button onclick="cp()">📋 Скопировать план</button></div>'}
+ document.getElementById("list").innerHTML=h;reveal();
+ if(!keep)window.scrollTo(0,0)}
+function setCat(i){S.cat=cats[i];render()}
+function go(t){S.tab=t;render()}
+function tg(id,ev){if(!S.sel[id]){S.sel[id]={d:"",n:""};spark(ev.clientX||innerWidth/2,ev.clientY||innerHeight/2,12,["💜","💕","✨","💖"])}else delete S.sel[id];save();render(true)}
+function sd(id,v){S.sel[id].d=v;save();render(true)}
+function sn(id,v){S.sel[id].n=v;save()}
+function cp(){var t=txt();try{navigator.clipboard.writeText(t).then(function(){alert("Скопировано")},function(){alert("Выдели текст вручную")})}catch(e){alert("Выдели текст вручную")}}
+try{bgInit()}catch(e){}
+render();
+try{var c=document.createElement("canvas");c.width=c.height=180;var x=c.getContext("2d"),g=x.createLinearGradient(0,0,180,180);g.addColorStop(0,"#7c3aed");g.addColorStop(1,"#ec4899");x.fillStyle=g;x.fillRect(0,0,180,180);x.font="96px serif";x.textAlign="center";x.textBaseline="middle";x.fillText("💜",90,96);var l=document.createElement("link");l.rel="apple-touch-icon";l.href=c.toDataURL("image/png");document.head.appendChild(l)}catch(e){}
+</script></body></html>
